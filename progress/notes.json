@@ -12617,14 +12617,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. Saved machine draft has compile errors: `var_s1_2 = &spF4[0];` and `var_s2_2 = &sp74[0];` are incompatible pointer assignments (spF4/sp74 are s32[16] while the loop vars are typed s32 *, so the declared types should match, check the `var_s5/var_s1/var_s2` declarations); `func_80231A24(D_80252C40)` uses an undefined name (it is `&D_80252C40` in the second loop, and the first loop passes `&D_80252BF0`). The `temp_s0 = (s32)&arg3 & ~3` byte-pointer walk over the varargs (var_s0 is s8 *) is the hard part of this function: it reads the variadic args from the stack, so the first step is to give it an explicit prototype with the stack-arg layout. Next step: fix the declarations and the varargs walk, then compare the two identical loops (one uses func_802088E4/func_80208B0C, the other func_802086CC/func_80208B0C, and different sp5C/sp210 handling).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796658061.2790248,
-  "score_before": 8473,
-  "score_after": 8473
- },
- {
   "function": "emitQuadItemsInRange",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. The saved C is a loose m2c-style draft with a clean control structure (four-way comparisons of the 0x08/0x14 floats of arg0..arg5 with a 4-count test, and calls to func_80207B64 with arg1 and the matching sub-struct). Its one recorded alternative gives the same output, so the next variant needs a new hypothesis: (1) declare the callee as `void func_80207B64(void *, f32, void *)` with its f32 argument passed as sp20/sp24 stores (the sp20/sp24 stores are dead in the draft and may be the spill slots the target uses), and (2) check the target for the 0x1C/0x20 stack stores before the calls. Next step: compile_and_diff with the sp20/sp24 stores removed and the callee's f32 argument passed directly.",
   "by": "api-claude-haiku-5-5-20",
@@ -32157,14 +32149,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped at low effort budget. The saved machine draft does not compile: `var_s3 + = ...` and `var_s3_2 + = ...` need to be `+=`, `D_80252C40` needs an extern declaration (it is declared extern in the header but the draft error says undefined, check the header block), and `var_s1_2 = &spF4[0]` / `var_s2_2 = &sp74[0]` are incompatible pointer types (declare the loop pointers as s32 * consistently, or use `s32 spF4[16]` with matching types). Frame and stack layout unverified. Next step: fix the compile errors in the draft, compile once, then read the mismatch with get_function(section=\"work\").",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796795484.379328,
-  "score_before": 6634,
-  "score_after": 6634
- },
- {
   "function": "emitQuadItemsInRange",
   "text": "Not matched. Best revision 0e0f020b65d66909c9d4, score 12 (only stack-offset rows differ, instructions otherwise identical). Declaration order of sp1C/sp24/var_fv0/var_fv1 drives the frame slots: `var_fv0; sp24; sp1C; var_fv1` gave 12. Remaining: the spilled var_fv1 (sp20 used with func_80207B64(arg1, var_fv1, argN)) sits at 0x18($sp) but the target has it at 0x20($sp); the sp1C slot is at 0x1c in the target. Moving the sp20 declaration around var_fv1/var_fa1/temp_* in the block gave 12 (no change) or 79 (worse), and a duplicate sp20 is a compile error. Next step: try placing `f32 sp20;` before `f32 var_fv0;` or in the 4-slot position with try_local_repairs(spill_normalization, stack_padding) on 0e0f020b65d66909c9d4.",
   "by": "api-claude-haiku-5-5-20",
@@ -41513,15 +41497,6 @@
   "score_before": 5494,
   "score_after": 5494,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
- },
- {
-  "function": "func_80209078",
-  "text": "Not matched (best 6634, score 77%). Fixed the draft's compile errors: `var_s3 + =` -> `var_s3 +=` (rev 9ea55d83d62cb1c5b82d); it now compiles. Frame: target is 0x218 with arrays at 0x74, 0xf4, 0x174 (each 0x80 bytes, i.e. s32[32] arrays, the loop bound var_fp >= 0x20 agrees), scalars sp1FC=0x1fc, sp208=0x208, sp210[2] at 0x210, args spilled at 0x218. With `s32 sp174/spF4/sp74[32]` (rev 61b5c32a99e3fd429ce7) the frame is 0x278 (too big by 0x60) and the arrays sit at 0xe0/0x160/0x1e0 instead of 0x74/0xf4/0x174, so some extra 0x60 bytes of locals/temps are allocated below the arrays. With [16] arrays (rev 29cd4a47285ba71b1262) the frame is 0x1b8. Declaration order (scalars before/after arrays) changes only the placement. Also the target keeps `s0` as a pointer to arg3 (`addiu $s0,$sp,0x224`), i.e. `&arg3` lives at the arg slot, and the loop var pointers are initialised from `&sp174[0]` etc. Next step: find what adds the extra 0x60 bytes (try a 0x60 temp/array e.g. a second pair of s32[8] or split the 4-byte sp5C/sp48 into a struct), or compare loop 2 (var_fv/func_802086CC) stack use.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796820700.287738,
-  "score_before": 7083,
-  "score_after": 6634,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
   "function": "emitQuadItemsInRange",
@@ -53281,14 +53256,6 @@
   "score_after": 5485
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used up). No compile was run on this draft. Its handoff says the saved best (rev 61b5c32a..., score 6634) compiles after fixing `var_s3 + =` to `var_s3 +=`. Still open: frame 0x218 target vs ours, with the three s32[32] arrays at 0x74/0xf4/0x174 and the D_80252C40 extern. Next step: compile the saved best, fix the array sizes and the `&sp174[0]` pointer-type warnings, then compare the frame offsets.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796848592.1402361,
-  "score_before": 6634,
-  "score_after": 6634
- },
- {
   "function": "emitQuadItemsInRange",
   "text": "Best stays rev 0e0f020b65d66909c9d4 (score 12; only 12 stack rows differ: var_fv1 spill `swc1 $f2,0x20($sp)` before jal func_80207B64 should be at 0x20, ours at 0x18; the `sw $a3,0x3c($sp)`/`lw $a3` pair also shifts). This session: try_local_repairs (stack_padding, spill_normalization) had no untried repairs. compile_variants moving the `f32 sp20;` declaration failed because my patches deleted the declaration while others duplicated it (the variants were not cumulative, so each needs a single-declaration edit). Next step: from rev 0e0f020b65d66909c9d4, move `f32 sp20;` to between `f32 sp1C;` and `f32 var_fv1;` as a single compile_patch (delete the old line and insert in the same patch), then check whether the spill moves to 0x20.",
   "by": "api-claude-haiku-5-5-20",
@@ -58417,14 +58384,6 @@
   "score_after": 5485
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: stopping at the session context budget, no compile. The current draft does not compile: `var_s3 + = func_...` should be `var_s3 += ...` (the earlier fix is in rev 9ea55d83d62cb1c5b82d, saved best 6634 at rev 61b5c32a...). Also D_80252C40 is used but the extern was not declared in this draft. Target frame 0x218: arrays s32[16/32] at 0x74, 0xF4, 0x174 (0x80 bytes each), scalars sp1FC=0x1FC, sp208=0x208, sp210[2] at 0x210, args spilled at 0x218. Next step: start from rev 61b5c32a (score 6634), fix the frame by declaring the three arrays as s32[32] (the loop bound is 0x20), then compile and check the frame size first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796864497.755085,
-  "score_before": 6634,
-  "score_after": 6634
- },
- {
   "function": "emitQuadItemsInRange",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no new compile this session (context budget). Best stays rev 0e0f020b65d66909c9d4 (score 12, only stack-offset rows differ). Target frame 0x30, ra at 0x14, arg-2 float cached at 0x1C, var_fv1 spilled to 0x20 before jal func_80207B64; ours spills it at 0x18. Earlier moves of the sp20 declaration gave 79 and 21 (worse). Next step: keep the best and change only the spill slot of var_fv1, e.g. declare var_fv1 after sp1C so it lands at the 0x20 slot, or make the sp20 store the spill of var_fv1 by using sp20 = var_fv1 at the first call only.",
   "by": "api-claude-haiku-5-5-20",
@@ -62905,14 +62864,6 @@
   "score_after": 1995
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth (low effort budget); no compile this claim. The draft has `var_s3 + = ...` (typo for `var_s3 +=`, two places), `&spF4[0]` / `&sp74[0]` pointer-type warnings, and an undeclared D_80252C40 (declared here as `extern M2C_UNK`, which is fine). Saved best is rev 61b5c32a... (6634, per handoff), which compiles after the `+=` fix. Target frame 0x218 with three s32[32]-sized arrays (0x74/0xf4/0x174 offsets); ours is different. Next step: take saved best, fix the `+=` typos, then size the three arrays to match the frame before register work. Untested.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796875976.648475,
-  "score_before": 6634,
-  "score_after": 6634
- },
- {
   "function": "emitQuadItemsInRange",
   "text": "Score 12 at rev 0e0f020b65d66909c9d4; only the var_fv1 spill slot differs: target `swc1 $f2,0x20($sp)` before jal func_80207B64 (and reload `lwc1 $f2,0x20`), ours 0x18; `sw/lw $a3,0x3c($sp)` pair also shifts with it. This session: reordering sp24/sp1C declarations (score 12, no change), moving sp20 (21 or compile error), adding a dummy f32 after sp20 (12, no change), swapping var_v0/var_v1 (12). Next step: try a 4-byte pad local declared before sp20 or an s32 pad so the spilled float lands at 0x20 (frame 0x30), and check whether the var_fv1 spill uses the same slot as sp20.",
   "by": "api-claude-haiku-5-5-20",
@@ -64772,15 +64723,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:6f9e7402ff85bff636a0364ac8489383baf6e2ed293bbd4b281920f986fb7527"
  },
  {
-  "function": "func_80209078",
-  "text": "Draft fixed to compile (`var_s3 + =` -> `+=`); score 6440 (77.7%). Main remaining mismatch is stack layout: target frame 0x218, target arrays at sp+0x74 (var_s5 / sp174 base), 0xF4 (var_s1 / spF4), 0x174 (var_s2 / sp74), i.e. three 0x80-byte arrays (declare [32], since loop checks var_fp>=0x20). With [32] arrays our frame is 0x278 (+0x60) and array bases are 0xF8/0x178/0x1F8: an extra 0x84 of stack is used below the arrays, so the locals below (sp48, sp5C, sp210, sp208, sp1FC) or the temp spill slots are oversized. Declaration order of the three arrays only permutes which array is lowest; target wants sp174 lowest. Next step: examine the locals below 0x74 (sp48/sp5C/sp210[2]) and whether the big frame comes from extra temps; try declaring sp5C/sp48 as locals differently, or reorder declarations of sp208/sp1FC/sp210 relative to arrays. Revision 47e227e0f3b2a32099cb (score 6440).",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796901242.9602518,
-  "score_before": 6634,
-  "score_after": 6440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
   "function": "saveWriteFile",
   "text": "Not matched. Compiled a clean VLA rewrite (__builtin_alloca((total+7)&~7), byte copy loop of arg2 bytes then zero-fill to total, then 5 calls with D_8024E704/D_8024E6F0/D_8024E700/D_8025C320 declared as externs in the source). Score 6918 (44%). Mismatches: target frame is 0x88 with sw $s0 / move $s0,$a2 x8 and fp-based sp84 at 0x84; mine is 0x70. Target copy loop is a 1-3 byte head loop then 4-byte-unrolled copy with lbu/sb pairs (not a plain per-byte loop), so the copy body needs rewriting. Saved best 2807 is a different (older) source. Next step: recover saved_best and rewrite the copy loop as head loop + 4-byte unroll (lbu at +0,+1,-2,-1 pattern), then fix the frame size via the sp84/sp64/sp60/sp58 declaration order.",
   "by": "api-claude-haiku-5-5-20",
@@ -64814,15 +64756,6 @@
   "score_after": 10647
  },
  {
-  "function": "func_80209078",
-  "text": "Not matched; still ~213 differing rows at score 6440. Current compiling baseline ca126b470f2deca4cdb6 (the `var_s3 + =` typo is only a warning, cfe accepts it as +=). Stack layout: target frame 0x218, arrays at sp+0x74 (sp174 base, var_s5), 0xF4 (var_s1, spF4), 0x174 (var_s2, sp74). Using [16] arrays gives frame 0x1b8; [32] arrays give 0x278 with bases 0xF8/0x178/0x1F8 (too much stuff below arrays; target has only 0x74 bytes below them). Declaration reorder (sp74,spF4,sp174) did not change score. Also the first mismatch is at prologue/`sw $s0,0x20($sp)` vs `sw $s1,0x24($sp)`, so saved-register choice differs too. Next step: find which local set makes 0x74 bytes below the arrays (likely the small locals sp5C/sp48/sp210/sp208/sp1FC plus spill slots placed differently), e.g. try arrays as [32] with sp210 and sp208 declared after them, or a separate struct-like block; then fix register allocation for s0/s1 spills.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796902169.4323268,
-  "score_before": 6440,
-  "score_after": 6440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
   "function": "saveWriteFile",
   "text": "Not matched. Target: VLA frame (fp-based, frame 0x88 fixed, then subu sp,sp,t8 with t8=(total+7)&~7; buffer at sp+0x20). Locals at fp+0x58 (sp58[2]), fp+0x5C/0x60 (saved total/buf), fp+0x64 (sp64), fp+0x84 (sp84), arg1 saved at fp+0x8C, arg3 at fp+0x94. My clean alloca rewrite (revision 80f3fdbf6504714ab3da) scores 7834 and gives a 0x80 frame instead of 0x88 (sp84 at wrong offset, extra and/addiu for the alignment). The saved best (2807) is better; start from saved_best. Copy structure: 1-3 byte head loop with count arg2&3, then 4-byte groups with lbu/sb pairs, loop ends at a1==arg2, then zero-fill to total. Next step: make the frame 0x88 by adding an explicit local array (e.g. char pad[0x14] or an extra sp-sized local) so sp84/sp58/sp64 land at fp+0x84/0x58/0x64, then fix the alignment expression to the target's `addiu t7,v0,7; addiu at,zero,-8; and t8,t7,at`.",
   "by": "api-claude-haiku-5-5-20",
@@ -64838,15 +64771,6 @@
   "created_at": 1796902654.017901,
   "score_before": 10647,
   "score_after": 10647
- },
- {
-  "function": "func_80209078",
-  "text": "Not matched. Best remains saved 6440 (ca126b47 baseline). Tried: second-start m2c layout (scalars sp210/sp214 instead of sp210[2]) with arrays [32] declared in order sp174,spF4,sp74 and pointer increments fixed to +=1 -> score 9307, frame 0x278 vs target 0x218 (arrays land at 0x0F8/0x178/0x1F8; too much stack below them). Target arrays: sp174 at 0x74, spF4 at 0xF4, sp74 at 0x174 (each 0x80 bytes, so [32] arrays), scalars sp1FC 0x1FC, sp208 0x208, sp210 0x210, sp214 0x214, sp48 0x48, sp5C 0x5C. Target arg-spill stores a0..a3 at 0x218..0x224 (caller arg area), and arg3 is read via &arg3 pointer walk (varargs-like). Next step: find the local/declaration combo that gives frame 0x218 with arrays at 0x74/0xF4/0x174 (try declaring the scalars before the arrays, or drop one array's size so the extra 0x60 disappears); the register/loop structure otherwise looks right.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1796903122.352521,
-  "score_before": 6440,
-  "score_after": 6440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
   "function": "fadeVtxColorTint",
@@ -71596,14 +71520,6 @@
   "score_after": 5485
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Do not start from the m2c draft above (it has `var_s3 + =` typos and mixed pointer/array locals). Start from the saved best (rev ca126b470f2deca4cdb6, score 6440, compiles). Target frame 0x218; arrays at sp+0x74 (sp174, var_s5), 0xF4 (spF4, var_s1), 0x174 (sp74, var_s2), each 0x80 bytes. Using [16] arrays gives frame 0x1b8; [32] arrays give 0x278 (too much stack below). Next step: keep [16] arrays but add a 0x60-byte filler or a larger scalar block so the frame reaches 0x218 with the arrays at the target bases.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797013229.380267,
-  "score_before": 6440,
-  "score_after": 6440
- },
- {
   "function": "readIndexLists",
   "text": "Not matched. Current best stays 6bfea1c749b8936cf9ce / 6406a070 (score 12092). Compiled the current C once more: first mismatch is the frame and global access. Target keeps s1 = &gResLoadBufCursor (lui $s1 + addiu $s1, then lw 0($s1)/sw 0($s1)) across calls and saves s0 at 0x14(sp), s1 at 0x18(sp), arg0 at 0x20(sp). Candidate instead re-materialises lui/%lo per access, saves s0 at 0x18 and spills unused_parameter at 0x24. Earlier attempts (direct D_80275A20 globals: 28565; ido-5.3 variant: 10552) did not fix it. Next step: keep a real local pointer `u32 *cur = &gResLoadBufCursor;` used for all loads/stores, and drop the unused f32 parameter only if the frame still lines up (dropping it alone gave 12202).",
   "by": "api-claude-haiku-5-5-20",
@@ -77709,15 +77625,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
  },
  {
-  "function": "func_80209078",
-  "text": "Not matched. Saved best stays 6440 (rev ca126b470f2deca4cdb6). This session: fixed the m2c draft's `var_s3 + =` typos and the `M2C_FIELD(temp_s7, s32*, 0)` (needs `(s8 *)*(void **)temp_s7 + sp210[0]*0x10`) to compile; the cleaned version scores 7528 (rev ffb6f5db8ed07063b967), frame 0x1b8 vs target 0x218. Target arrays: sp174 at 0x74, spF4 at 0xF4, sp74 at 0x174, each 16 words, and a 0x60 larger frame (more spill slots / extra locals below the arrays). Target keeps arg3 address `addiu $s0,$sp,0x224` (i.e. arg slots are at the top of the frame, a0..a3 saved at 0x218..0x224). Next step: keep the frame at 0x218 by adding a dummy-free 0x60-byte local block (e.g. a [24]-word local or an extra array declared after sp74) and check that sp174/spF4/sp74 land at 0x74/0xF4/0x174 before touching registers.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797033425.829047,
-  "score_before": 6440,
-  "score_after": 6440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
   "function": "readIndexLists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim: session effort budget nearly used, so I released without a compile. Saved best is 6bfea1c749b8936cf9ce (historical 12092). Open gaps are in the handoff above: target keeps s1=&gResLoadBufCursor live across calls and saves s0/s1/arg0 at fixed slots; the candidate re-materialises lui/%lo per access. Next step: compile the saved best once under the function's own profile, then try a rewrite where gResLoadBufCursor is accessed via a single local pointer `u32 *cur = &gResLoadBufCursor` declared before temp_s0.",
   "by": "api-claude-haiku-5-5-20",
@@ -81158,14 +81065,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
  },
  {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session effort budget is nearly used, so I stopped before any compile. Do not start from the m2c draft: it has `var_s3 + =` typos and mixed pointer/array locals. Start from the saved best (rev ca126b470f2deca4cdb6, score 6440). Next step: compare the target frame 0x218 with the saved best's frame and fix the array layout (sp174 at 0x74, spF4 at 0xF4, sp74 at 0x174, each 16 words) first.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797041342.0455139,
-  "score_before": 6440,
-  "score_after": 6440
- },
- {
   "function": "readIndexLists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session effort budget is nearly used, so I stopped before any compile. Saved best is rev 6bfea1c749b8936cf9ce (score 12092 under ido-7.1). The handoff also has a recorded ido-5.3 trial at 10552, which is better but not exact. Next step: try_compiler(func_80226D14, ido-5.3, \"-O2 -mips2 -G 0 -non_shared -Xcpluscomm -Wab,-r4300_mul\") on the saved best. Then fix the gResLoadBufCursor address so it is loaded once into s1 (lui/addiu) and kept live across the calls, and fix the frame slots (s0 at 0x14, s1 at 0x18, arg0 at 0x20).",
   "by": "api-claude-haiku-5-5-20",
@@ -82165,15 +82064,6 @@
   "created_at": 1797043101.5691469,
   "score_before": 5485,
   "score_after": 5485
- },
- {
-  "function": "func_80209078",
-  "text": "Not matched. Best now rev e8f484768c8b22952cf5 (score 7677, saved best is 6440 from older m2c-typo source, which doesn't compile cleanly). Rewrote as a clean C: stack args read via char pointer &arg3 with 4-byte alignment (ap=(s8*)&arg3; p=align(ap+3); loop of 3-word records terminated by zero key; arrays arrA/arrB/arrC[16] filled, fp count; then two passes over gChanState lists +0x24 and +0x1C calling func_802088E4/func_80208B0C and func_802086CC/func_80208B0C). Main remaining diff is stack frame: target frame 0x218 with arrays at 0x74/0xF4/0x174 and scalars sp1FC/sp208/sp210 at top (0x1FC/0x208/0x210); ours 0x190 with arrays at 0xD0/0x110/0x150. Target also has an extra 0x40 slot (sw $fp,0x40). Reversing declaration order of the arrays/scalars did not change the score. Next step: add a fourth 16-word or 0x40-byte local (e.g. a dummy array or the scalars declared as arrays) to reach 0x218 frame, then tune offsets; alternatively try a version where the arrays are declared after the scalars with sp5C/sp48 declared as locals inside the loops.",
-  "by": "api-claude-haiku-5-5-20",
-  "created_at": 1797043153.4330409,
-  "score_before": 6440,
-  "score_after": 6440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
  },
  {
   "function": "readIndexLists",
@@ -101740,15 +101630,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
  },
  {
-  "function": "func_80209078",
-  "text": "Releasing now: cannot get closer in this session at low effort. The rewrite I compiled (rev a908d969129d3584626f) dropped the loops and scored 28495, so its diff only shows the missing body. Target is 289 insns with frame 0x218: a varargs-style read of arg3 through &arg3 (sp208 when arg2&0xC; then 3-word records until a zero word, filling three s32[16] arrays sp174/spF4/sp74); two nested loops over gChanState lists at offsets 0x24 and 0x1C (counts gChanStateListACount / gChanStateListBCount) calling func_802088E4 or func_802086CC when flag 0x600 is set, else func_80208B0C; sp1FC is the output count. Next step: start from the saved best (5466) and rebuild these three loops in order, then fix the frame size before tuning registers.",
-  "by": "claude-haiku-61",
-  "created_at": 1797284206.877818,
-  "score_before": 6440,
-  "score_after": 6440,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
   "function": "readIndexLists",
   "text": "Stalled, no match. ido-5.3 probe of the saved C scores 10532 (not exact). Dropping the unused f32 param and using u32* local for &gResLoadBufCursor scored 12052 (worse than saved 11942). Target keeps &gResLoadBufCursor in $s1 (lui/addiu once, then lw/sw ($s1)), frame 0x20 with s0@0x14, s1@0x18, ra@0x1c, a0@0x20; ours re-emits lui %hi per access and has an extra a1 spill. Next step: try a single pointer local that is used across all calls (e.g. loop-like helper) so IDO keeps it in s1; untested.\nido-5.3 profile probe; removed unused f32 param with u32* local pointer\nido-5.3 score 10532 (not exact); dropped-param variant 12052 (worse than saved 11942)",
   "by": "claude-haiku-61",
@@ -109650,15 +109531,6 @@
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
  },
  {
-  "function": "func_80209078",
-  "text": "Not matched. Fixed the `var_s3 + =` typos (three sites) so it compiles; candidate rev 4014d16cc8d0a43191e2 scores 5466 (81% match), same as saved best. Remaining diff is the frame: target 0x218, candidate 0x1b8, so every stack offset (sp208/sp1FC/sp210/sp5C/sp48 and the three s32[16] arrays) sits 0x60 off. The arrays and scalars were also placed in the wrong order.\nCompiled the fixed draft once; two-site `+=` fix only, no layout change.\nScore 5466 with frame 0x1b8 vs target 0x218; first mismatch is the prologue addiu and stack-slot offsets.",
-  "by": "claude-haiku-61",
-  "created_at": 1797390578.239727,
-  "score_before": 6440,
-  "score_after": 5466,
-  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
- },
- {
   "function": "readIndexLists",
   "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not worked on; released unchanged at the end of this session. Nothing compiled, so no new evidence. The saved C is a 12-chunk repeated pattern (func_80225424 cursor read, then gResLoadBufCursor bump, bounds check, func_8022B460 copy), so the first target check should be the frame and gResLoadBufCursor address reuse noted in the prior handoff.",
   "by": "claude-haiku-61",
@@ -114328,14 +114200,6 @@
   "score_before": 5494,
   "score_after": 5494,
   "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:74e1970eb02c2b6df698152216c5ed7453cb444d6fca5d1f1e27193a9391a873"
- },
- {
-  "function": "func_80209078",
-  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled by me; released without a measurement, so no new evidence. The inherited draft has syntax errors (`var_s3 + = ...` and `var_s3_c + = ...` at the three call sites) and undeclared temporaries (`temp_s7_2`, `temp_s6_2`, `var_s5_2`, `var_s2_2` are used without declarations in some spots, though they are declared later in the block). Per the earlier handoff, the fixed draft scored 5466 with frame 0x1b8 vs target 0x218, so the stack arrays and scalars sit 0x60 off. Next step: fix the `+=` typos and the arg3 varargs read first (sp208 from &arg3 when arg2&0xC), then size the three s32[16] arrays so the frame becomes 0x218.",
-  "by": "claude-haiku-61",
-  "created_at": 1797406048.915172,
-  "score_before": 5466,
-  "score_after": 5466
  },
  {
   "function": "readIndexLists",
@@ -134229,5 +134093,141 @@
   "created_at": 1798230952.637361,
   "score_before": 19293,
   "score_after": 0
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not matched; no compile in this session. Saved machine draft has compile errors: `var_s1_2 = &spF4[0];` and `var_s2_2 = &sp74[0];` are incompatible pointer assignments (spF4/sp74 are s32[16] while the loop vars are typed s32 *, so the declared types should match, check the `var_s5/var_s1/var_s2` declarations); `func_80231A24(D_80252C40)` uses an undefined name (it is `&D_80252C40` in the second loop, and the first loop passes `&D_80252BF0`). The `temp_s0 = (s32)&arg3 & ~3` byte-pointer walk over the varargs (var_s0 is s8 *) is the hard part of this function: it reads the variadic args from the stack, so the first step is to give it an explicit prototype with the stack-arg layout. Next step: fix the declarations and the varargs walk, then compare the two identical loops (one uses func_802088E4/func_80208B0C, the other func_802086CC/func_80208B0C, and different sp5C/sp210 handling).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796658061.2790248,
+  "score_before": 8473,
+  "score_after": 8473
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not attempted: session stopped at low effort budget. The saved machine draft does not compile: `var_s3 + = ...` and `var_s3_2 + = ...` need to be `+=`, `D_80252C40` needs an extern declaration (it is declared extern in the header but the draft error says undefined, check the header block), and `var_s1_2 = &spF4[0]` / `var_s2_2 = &sp74[0]` are incompatible pointer types (declare the loop pointers as s32 * consistently, or use `s32 spF4[16]` with matching types). Frame and stack layout unverified. Next step: fix the compile errors in the draft, compile once, then read the mismatch with get_function(section=\"work\").",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796795484.379328,
+  "score_before": 6634,
+  "score_after": 6634
+ },
+ {
+  "function": "func_80209078",
+  "text": "Not matched (best 6634, score 77%). Fixed the draft's compile errors: `var_s3 + =` -> `var_s3 +=` (rev 9ea55d83d62cb1c5b82d); it now compiles. Frame: target is 0x218 with arrays at 0x74, 0xf4, 0x174 (each 0x80 bytes, i.e. s32[32] arrays, the loop bound var_fp >= 0x20 agrees), scalars sp1FC=0x1fc, sp208=0x208, sp210[2] at 0x210, args spilled at 0x218. With `s32 sp174/spF4/sp74[32]` (rev 61b5c32a99e3fd429ce7) the frame is 0x278 (too big by 0x60) and the arrays sit at 0xe0/0x160/0x1e0 instead of 0x74/0xf4/0x174, so some extra 0x60 bytes of locals/temps are allocated below the arrays. With [16] arrays (rev 29cd4a47285ba71b1262) the frame is 0x1b8. Declaration order (scalars before/after arrays) changes only the placement. Also the target keeps `s0` as a pointer to arg3 (`addiu $s0,$sp,0x224`), i.e. `&arg3` lives at the arg slot, and the loop var pointers are initialised from `&sp174[0]` etc. Next step: find what adds the extra 0x60 bytes (try a 0x60 temp/array e.g. a second pair of s32[8] or split the 4-byte sp5C/sp48 into a struct), or compare loop 2 (var_fv/func_802086CC) stack use.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796820700.287738,
+  "score_before": 7083,
+  "score_after": 6634,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this session (effort budget used up). No compile was run on this draft. Its handoff says the saved best (rev 61b5c32a..., score 6634) compiles after fixing `var_s3 + =` to `var_s3 +=`. Still open: frame 0x218 target vs ours, with the three s32[32] arrays at 0x74/0xf4/0x174 and the D_80252C40 extern. Next step: compile the saved best, fix the array sizes and the `&sp174[0]` pointer-type warnings, then compare the frame offsets.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796848592.1402361,
+  "score_before": 6634,
+  "score_after": 6634
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked on by me: stopping at the session context budget, no compile. The current draft does not compile: `var_s3 + = func_...` should be `var_s3 += ...` (the earlier fix is in rev 9ea55d83d62cb1c5b82d, saved best 6634 at rev 61b5c32a...). Also D_80252C40 is used but the extern was not declared in this draft. Target frame 0x218: arrays s32[16/32] at 0x74, 0xF4, 0x174 (0x80 bytes each), scalars sp1FC=0x1FC, sp208=0x208, sp210[2] at 0x210, args spilled at 0x218. Next step: start from rev 61b5c32a (score 6634), fix the frame by declaring the three arrays as s32[32] (the loop bound is 0x20), then compile and check the frame size first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796864497.755085,
+  "score_before": 6634,
+  "score_after": 6634
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked in depth (low effort budget); no compile this claim. The draft has `var_s3 + = ...` (typo for `var_s3 +=`, two places), `&spF4[0]` / `&sp74[0]` pointer-type warnings, and an undeclared D_80252C40 (declared here as `extern M2C_UNK`, which is fine). Saved best is rev 61b5c32a... (6634, per handoff), which compiles after the `+=` fix. Target frame 0x218 with three s32[32]-sized arrays (0x74/0xf4/0x174 offsets); ours is different. Next step: take saved best, fix the `+=` typos, then size the three arrays to match the frame before register work. Untested.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796875976.648475,
+  "score_before": 6634,
+  "score_after": 6634
+ },
+ {
+  "function": "func_80209078",
+  "text": "Draft fixed to compile (`var_s3 + =` -> `+=`); score 6440 (77.7%). Main remaining mismatch is stack layout: target frame 0x218, target arrays at sp+0x74 (var_s5 / sp174 base), 0xF4 (var_s1 / spF4), 0x174 (var_s2 / sp74), i.e. three 0x80-byte arrays (declare [32], since loop checks var_fp>=0x20). With [32] arrays our frame is 0x278 (+0x60) and array bases are 0xF8/0x178/0x1F8: an extra 0x84 of stack is used below the arrays, so the locals below (sp48, sp5C, sp210, sp208, sp1FC) or the temp spill slots are oversized. Declaration order of the three arrays only permutes which array is lowest; target wants sp174 lowest. Next step: examine the locals below 0x74 (sp48/sp5C/sp210[2]) and whether the big frame comes from extra temps; try declaring sp5C/sp48 as locals differently, or reorder declarations of sp208/sp1FC/sp210 relative to arrays. Revision 47e227e0f3b2a32099cb (score 6440).",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796901242.9602518,
+  "score_before": 6634,
+  "score_after": 6440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "Not matched; still ~213 differing rows at score 6440. Current compiling baseline ca126b470f2deca4cdb6 (the `var_s3 + =` typo is only a warning, cfe accepts it as +=). Stack layout: target frame 0x218, arrays at sp+0x74 (sp174 base, var_s5), 0xF4 (var_s1, spF4), 0x174 (var_s2, sp74). Using [16] arrays gives frame 0x1b8; [32] arrays give 0x278 with bases 0xF8/0x178/0x1F8 (too much stuff below arrays; target has only 0x74 bytes below them). Declaration reorder (sp74,spF4,sp174) did not change score. Also the first mismatch is at prologue/`sw $s0,0x20($sp)` vs `sw $s1,0x24($sp)`, so saved-register choice differs too. Next step: find which local set makes 0x74 bytes below the arrays (likely the small locals sp5C/sp48/sp210/sp208/sp1FC plus spill slots placed differently), e.g. try arrays as [32] with sp210 and sp208 declared after them, or a separate struct-like block; then fix register allocation for s0/s1 spills.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796902169.4323268,
+  "score_before": 6440,
+  "score_after": 6440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "Not matched. Best remains saved 6440 (ca126b47 baseline). Tried: second-start m2c layout (scalars sp210/sp214 instead of sp210[2]) with arrays [32] declared in order sp174,spF4,sp74 and pointer increments fixed to +=1 -> score 9307, frame 0x278 vs target 0x218 (arrays land at 0x0F8/0x178/0x1F8; too much stack below them). Target arrays: sp174 at 0x74, spF4 at 0xF4, sp74 at 0x174 (each 0x80 bytes, so [32] arrays), scalars sp1FC 0x1FC, sp208 0x208, sp210 0x210, sp214 0x214, sp48 0x48, sp5C 0x5C. Target arg-spill stores a0..a3 at 0x218..0x224 (caller arg area), and arg3 is read via &arg3 pointer walk (varargs-like). Next step: find the local/declaration combo that gives frame 0x218 with arrays at 0x74/0xF4/0x174 (try declaring the scalars before the arrays, or drop one array's size so the extra 0x60 disappears); the register/loop structure otherwise looks right.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1796903122.352521,
+  "score_before": 6440,
+  "score_after": 6440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim (session effort budget nearly used; no compile). Do not start from the m2c draft above (it has `var_s3 + =` typos and mixed pointer/array locals). Start from the saved best (rev ca126b470f2deca4cdb6, score 6440, compiles). Target frame 0x218; arrays at sp+0x74 (sp174, var_s5), 0xF4 (spF4, var_s1), 0x174 (sp74, var_s2), each 0x80 bytes. Using [16] arrays gives frame 0x1b8; [32] arrays give 0x278 (too much stack below). Next step: keep [16] arrays but add a 0x60-byte filler or a larger scalar block so the frame reaches 0x218 with the arrays at the target bases.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797013229.380267,
+  "score_before": 6440,
+  "score_after": 6440
+ },
+ {
+  "function": "func_80209078",
+  "text": "Not matched. Saved best stays 6440 (rev ca126b470f2deca4cdb6). This session: fixed the m2c draft's `var_s3 + =` typos and the `M2C_FIELD(temp_s7, s32*, 0)` (needs `(s8 *)*(void **)temp_s7 + sp210[0]*0x10`) to compile; the cleaned version scores 7528 (rev ffb6f5db8ed07063b967), frame 0x1b8 vs target 0x218. Target arrays: sp174 at 0x74, spF4 at 0xF4, sp74 at 0x174, each 16 words, and a 0x60 larger frame (more spill slots / extra locals below the arrays). Target keeps arg3 address `addiu $s0,$sp,0x224` (i.e. arg slots are at the top of the frame, a0..a3 saved at 0x218..0x224). Next step: keep the frame at 0x218 by adding a dummy-free 0x60-byte local block (e.g. a [24]-word local or an extra array declared after sp74) and check that sp174/spF4/sp74 land at 0x74/0xF4/0x174 before touching registers.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797033425.829047,
+  "score_before": 6440,
+  "score_after": 6440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Not worked this claim; session effort budget is nearly used, so I stopped before any compile. Do not start from the m2c draft: it has `var_s3 + =` typos and mixed pointer/array locals. Start from the saved best (rev ca126b470f2deca4cdb6, score 6440). Next step: compare the target frame 0x218 with the saved best's frame and fix the array layout (sp174 at 0x74, spF4 at 0xF4, sp74 at 0x174, each 16 words) first.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797041342.0455139,
+  "score_before": 6440,
+  "score_after": 6440
+ },
+ {
+  "function": "func_80209078",
+  "text": "Not matched. Best now rev e8f484768c8b22952cf5 (score 7677, saved best is 6440 from older m2c-typo source, which doesn't compile cleanly). Rewrote as a clean C: stack args read via char pointer &arg3 with 4-byte alignment (ap=(s8*)&arg3; p=align(ap+3); loop of 3-word records terminated by zero key; arrays arrA/arrB/arrC[16] filled, fp count; then two passes over gChanState lists +0x24 and +0x1C calling func_802088E4/func_80208B0C and func_802086CC/func_80208B0C). Main remaining diff is stack frame: target frame 0x218 with arrays at 0x74/0xF4/0x174 and scalars sp1FC/sp208/sp210 at top (0x1FC/0x208/0x210); ours 0x190 with arrays at 0xD0/0x110/0x150. Target also has an extra 0x40 slot (sw $fp,0x40). Reversing declaration order of the arrays/scalars did not change the score. Next step: add a fourth 16-word or 0x40-byte local (e.g. a dummy array or the scalars declared as arrays) to reach 0x218 frame, then tune offsets; alternatively try a version where the arrays are declared after the scalars with sp5C/sp48 declared as locals inside the loops.",
+  "by": "api-claude-haiku-5-5-20",
+  "created_at": 1797043153.4330409,
+  "score_before": 6440,
+  "score_after": 6440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "Releasing now: cannot get closer in this session at low effort. The rewrite I compiled (rev a908d969129d3584626f) dropped the loops and scored 28495, so its diff only shows the missing body. Target is 289 insns with frame 0x218: a varargs-style read of arg3 through &arg3 (sp208 when arg2&0xC; then 3-word records until a zero word, filling three s32[16] arrays sp174/spF4/sp74); two nested loops over gChanState lists at offsets 0x24 and 0x1C (counts gChanStateListACount / gChanStateListBCount) calling func_802088E4 or func_802086CC when flag 0x600 is set, else func_80208B0C; sp1FC is the output count. Next step: start from the saved best (5466) and rebuild these three loops in order, then fix the frame size before tuning registers.",
+  "by": "claude-haiku-61",
+  "created_at": 1797284206.877818,
+  "score_before": 6440,
+  "score_after": 6440,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "Not matched. Fixed the `var_s3 + =` typos (three sites) so it compiles; candidate rev 4014d16cc8d0a43191e2 scores 5466 (81% match), same as saved best. Remaining diff is the frame: target 0x218, candidate 0x1b8, so every stack offset (sp208/sp1FC/sp210/sp5C/sp48 and the three s32[16] arrays) sits 0x60 off. The arrays and scalars were also placed in the wrong order.\nCompiled the fixed draft once; two-site `+=` fix only, no layout change.\nScore 5466 with frame 0x1b8 vs target 0x218; first mismatch is the prologue addiu and stack-slot offsets.",
+  "by": "claude-haiku-61",
+  "created_at": 1797390578.239727,
+  "score_before": 6440,
+  "score_after": 5466,
+  "handoff_inputs": "bffc1b1acd2d3c07df921e31fb90e945c37a26203aa1924df8fa8954089645e2:b10615e3430843bc5ddfe193a9aae494e2e5b295d810ee1561f779678b92091c:f4870f01b245eb9c5285320b082ea8d9747435a708c6d49aa7979ea0ed05d00a"
+ },
+ {
+  "function": "func_80209078",
+  "text": "[Released without compiling it once; notes not checked by a compile.] Claimed but not compiled by me; released without a measurement, so no new evidence. The inherited draft has syntax errors (`var_s3 + = ...` and `var_s3_c + = ...` at the three call sites) and undeclared temporaries (`temp_s7_2`, `temp_s6_2`, `var_s5_2`, `var_s2_2` are used without declarations in some spots, though they are declared later in the block). Per the earlier handoff, the fixed draft scored 5466 with frame 0x1b8 vs target 0x218, so the stack arrays and scalars sit 0x60 off. Next step: fix the `+=` typos and the arg3 varargs read first (sp208 from &arg3 when arg2&0xC), then size the three s32[16] arrays so the frame becomes 0x218.",
+  "by": "claude-haiku-61",
+  "created_at": 1797406048.915172,
+  "score_before": 5466,
+  "score_after": 5466
  }
 ]
